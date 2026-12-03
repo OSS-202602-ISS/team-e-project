@@ -43,8 +43,8 @@ def read_records(path: str | Path) -> list[dict]:
 def render_table(records: list[dict], title: str) -> None:
     """Print the records as a table in the terminal."""
     table = Table(title=title)
-    table.add_column("Name")
-    table.add_column("Score", justify="right")
+    table.add_column("Assignment")
+    table.add_column("Days overdue", justify="right")
     for record in records:
         table.add_row(str(record["name"]), str(record["score"]))
     console.print(table)
