@@ -1,15 +1,18 @@
 # AI Usage Log
 
-Required if your team used AI - and in this course you are expected to.
-Using AI is allowed and encouraged; **hiding it, or submitting output you cannot
-explain, is not**. Submitting AI output as-is results in a deduction.
+Required if your team used AI.
 
-Add one row per meaningful use. Keep it honest and short.
+Using AI is allowed and encouraged, but all members must understand and verify their work.
 
 | Date | Who | Tool | What you asked for | What you did with the answer |
 |---|---|---|---|---|
-| 2026-MM-DD | \<name\> | \<ChatGPT / Gemini / Copilot / course assistant\> | "Explain this pandas KeyError" | Understood the cause, renamed the column myself |
-| | | | | |
+| 2026-11-26 | torjoymorshad | ChatGPT | Project plan formatting | Used the suggested project plan format |
+| 2026-11-26 | torjoymorshad | ChatGPT | Git commands | Created branches, committed and pushed changes |
+| 2026-11-26 | torjoymorshad | ChatGPT | PR and issue descriptions | Used the suggested descriptions |
+| 2026-11-26 | torjoymorshad | ChatGPT | Sample CSV data | Used five AI-generated fictional assignment records |
+| 2026-11-26 | torjoymorshad | ChatGPT | AI usage documentation | Documented AI assistance |
+| 2026-12-03 | torjoymorshad | ChatGPT | Chapter 12 CSV update | Added name and score columns and verified all five records using Python |
+| 2026-12-03 | torjoymorshad | ChatGPT | Documentation cleanup | Consolidated AI usage entries following peer review |
 
 ## The rule you are graded on
 
@@ -23,7 +26,6 @@ If the answer to any of these is "the AI wrote it", that code is not finished ye
 
 ## Good prompts to reuse
 
-- "Explain this error message line by line: \<paste error\>"
-- "I want to \<goal\>. Here is my code: \<paste\>. What is the smallest change
-  that gets me there, and what does that change do?"
-- "Review this function for edge cases I have not handled - do not rewrite it."
+- Explain this error message line by line.
+- What is the smallest change needed to achieve my goal?
+- Review this function for unhandled edge cases.
