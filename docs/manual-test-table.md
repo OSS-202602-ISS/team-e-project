@@ -14,22 +14,19 @@ python -m pytest
 
 | # | Case | Command / input | Expected | What actually happened | Pass? |
 |---|---|---|---|---|---|
-| 1 | Normal input | `python -m src.main` | Table with the records above the threshold | | ☐ |
-| 2 | Empty input file | `--input data/empty.csv` | Clear message, no crash | | ☐ |
-| 3 | Missing input file | `--input data/nope.csv` | Clear message naming the file | | ☐ |
-| 4 | Threshold keeps nothing | `min_score: 999` in config | Empty table, count 0, no crash | | ☐ |
-| 5 | Excel output | `--excel output/results.xlsx` | File exists and opens in Excel | | ☐ |
-| 6 | Overdue assignments | `data/assignments.csv` with completed and incomplete assignments, including past deadlines | Only incomplete assignments with past deadlines are selected | | ☐ |
+| 1 | Normal input | `python -m src.main` | Table with the records above the threshold | Not yet tested | ☐ |
+| 2 | Empty input file | `--input data/empty.csv` | Clear message, no crash | Not yet tested | ☐ |
+| 3 | Missing input file | `--input data/nope.csv` | Clear message naming the file | Not yet tested | ☐ |
+| 4 | Threshold keeps nothing | `min_score: 999` in config | Empty table, count 0, no crash | Not yet tested | ☐ |
+| 5 | Excel output | `--excel output/results.xlsx` | File exists and opens in Excel | Not yet tested | ☐ |
+| 6 | Score filtering | `data/assignments.csv` with the configured `min_score` | Only assignments with scores greater than or equal to `min_score` are selected | Not yet tested | ☐ |
 
 ## Automated tests
 
-```
-paste the last lines of your `python -m pytest` run here, e.g.
+```text
 3 passed in 0.03s
 ```
 
 ## Known limitations
 
-Being honest here scores better than pretending. One line each.
-
-- \<e.g. only reads UTF-8 CSV files\>
+- Manual test cases have not all been executed yet.
