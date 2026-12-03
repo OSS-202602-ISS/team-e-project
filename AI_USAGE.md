@@ -14,8 +14,8 @@ Using AI is allowed and encouraged, but all members must understand and verify t
 | 2026-11-26 | torjoymorshad | ChatGPT | AI usage documentation | Documented AI assistance |
 | 2026-12-03 | torjoymorshad | ChatGPT | Chapter 12 CSV update | Added name and score columns and verified all five records using Python |
 | 2026-12-03 | torjoymorshad | ChatGPT | Documentation cleanup | Consolidated AI usage entries following peer review |
-| 2026-11-26 | Islam-sajjadul | ChatGPT | Help create and correct a manual test case for filtering overdue assignments | Reviewed the suggestion, updated docs/manual-test-table.md, and committed and pushed the changes myself |
-| 2026-12-03 | Islam-sajjadul | ChatGPT | Implement filter_records() and summarize() in src/process.py | Reviewed the suggested implementation, updated the functions, and verified that all three pytest tests passed |
+| 2026-11-26 | Islam-sajjadul | ChatGPT | Manual test case | Reviewed the suggestion, updated docs/manual-test-table.md, and committed and pushed the changes |
+| 2026-12-03 | Islam-sajjadul | ChatGPT | Implement filter_records() and summarize() | Reviewed the suggested implementation and verified all three pytest tests passed |
 
 ## The rule you are graded on
 
@@ -31,4 +31,4 @@ If the answer to any of these is "the AI wrote it", that code is not finished ye
 
 - Explain this error message line by line.
 - I want to achieve a goal. What is the smallest change needed, and what does that change do?
-- Review this function for unhandled edge cases.
+- Review this function for edge cases I have not handled - do not rewrite it.
