@@ -1,51 +1,77 @@
 # Project Plan
 
-## 1. The tool
+## 1. The Tool
 
-- **Name**: Student Assignment Deadline Tracker
-- **One sentence**: A Python tool that reads student assignment information from a CSV file and identifies overdue assignments to help students manage their academic deadlines.
-- **Category**: management
-- **Track**: A only
+- **Name:** Student Assignment Deadline Tracker
+- **Description:** A Python tool that helps students identify overdue assignments and manage their academic deadlines.
+- **Category:** Management
+- **Track:** A only
 
-## 2. Scope - input, one processing step, output
+## 2. Scope - Input, Processing, and Output
 
-| | Our project |
+| Component | Description |
 |---|---|
-| **Input** | assignments.csv containing course name, assignment name, deadline, and completion status. |
-| **Processing step** | Identify incomplete assignments with deadlines earlier than the current date. |
-| **Output** | Display a formatted table of overdue assignments in the terminal. |
+| Input | assignments.csv containing name, score, course name, deadline, and completion status. |
+| Processing | Filter assignments with an overdue score of at least 1 and summarize the filtered records. |
+| Output | Display a formatted terminal table of overdue assignments and summary statistics. |
 
-**Definition of done**: one run command, one input, one output result.
-Anything beyond that is track B, not the baseline.
+The score represents the manually calculated number of overdue days. Completed assignments receive a score of 0.
 
-## 3. Open source we plan to use
+**Definition of Done:** One run command, one input file, and one meaningful output result.
 
-| Library | Why we need it | On the whitelist? |
+## 3. Open Source Libraries
+
+| Library | Purpose | On the whitelist? |
 |---|---|---|
-| pandas | Reads assignment data from a CSV file and filters overdue assignments. | yes |
-| rich | Displays assignment information in a clear, formatted table in the terminal. | yes |
-| python-dateutil | Processes assignment deadlines and helps compare dates. | yes |
+| pandas | Read CSV files and convert data into records. | Yes |
+| rich | Display formatted terminal tables. | Yes |
+| PyYAML | Read project configuration. | Yes |
+| openpyxl | Support Excel output. | Yes |
+| loguru | Record program execution logs. | Yes |
+| python-dotenv | Load environment variables. | Yes |
+| pytest | Run automated tests. | Yes |
 
-## 4. Team and roles
+## 4. Team and Roles
 
-| Role | Who |
+| Role | GitHub Username |
 |---|---|
-| PM | @torjoymorshad |
+| Project Manager (PM) | @torjoymorshad |
 | Developer | @Islam-sajjadul |
 | Documentation | @AminAl69 |
 | Reviewer | @hasan6319 |
 
+All members contribute through feature branches, pull requests, and peer reviews.
+
 ## 5. Schedule
 
-| Chapter | What we finish |
+| Stage | Deliverables |
 |---|---|
-| 11 | Repository set up, plan written, 3 issues opened, first feature branch |
-| 12 | Core feature works end to end (the two blanks are filled) |
-| 13 | Peer review, error handling, documentation complete, tests pass |
-| Final submission | Final tag, "My contribution" written, peer evaluation done |
+| Chapter 11 | Repository setup, project plan, task issues, and feature branches. |
+| Chapter 12 - Development | Complete input, processing, output, and documentation features. |
+| Chapter 12 - Integration | Review and merge individual pull requests into main. |
+| Chapter 12 - Testing | Complete manual tests, automated tests, and final documentation. |
+| Final Submission | Complete the repository checklist, individual contribution report, and peer evaluation. |
 
 ## 6. Risks
 
-| What could go wrong | What we will do about it |
+| Potential Risk | Mitigation |
 |---|---|
-| <e.g. our input file has empty cells or extra columns> | <e.g. shrink to one column and validate it> |
+| Missing CSV file | Verify the input file path before execution. |
+| Incorrect score values | Check that scores are non-negative integers. |
+| Outdated overdue scores | Manually update scores before execution. |
+| No overdue assignments | Handle empty filtered results without crashing. |
+| Git merge conflicts | Review changes carefully and coordinate with team members. |
+| Incomplete processing functions | Complete both required functions and run automated tests. |
+| Incomplete documentation | Review all required files before submission. |
+
+## 7. Success Criteria
+
+- The program successfully reads the assignment CSV file.
+- Overdue assignments are correctly filtered.
+- Completed assignments are excluded using a score of 0.
+- Results are displayed in a formatted terminal table.
+- All three automated tests pass.
+- Manual test results are documented accurately.
+- Every team member completes a reviewed and merged feature PR.
+- All required documentation is completed.
+- The final main branch is ready for grading.
