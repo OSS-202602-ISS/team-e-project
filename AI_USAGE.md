@@ -1,8 +1,8 @@
 # AI Usage Log
 
-Required if your team used AI.
+Required if your team used AI - and in this course you are expected to.
 
-Using AI is allowed and encouraged, but all members must understand and verify their work.
+Using AI is allowed and encouraged, but all members must understand and verify their work. Hiding AI use or submitting output you cannot explain is not allowed.
 
 | Date | Who | Tool | What you asked for | What you did with the answer |
 |---|---|---|---|---|
@@ -14,20 +14,23 @@ Using AI is allowed and encouraged, but all members must understand and verify t
 | 2026-11-26 | torjoymorshad | ChatGPT | AI usage documentation | Documented AI assistance |
 | 2026-12-03 | torjoymorshad | ChatGPT | Chapter 12 CSV update | Added name and score columns and verified all five records using Python |
 | 2026-12-03 | torjoymorshad | ChatGPT | Documentation cleanup | Consolidated AI usage entries following peer review |
+| 2026-11-26 | Islam-sajjadul | ChatGPT | Manual test case | Reviewed the suggestion, updated docs/manual-test-table.md, and committed and pushed the changes |
+| 2026-12-03 | Islam-sajjadul | ChatGPT | Implement filter_records() and summarize() | Reviewed the suggested implementation and verified all three pytest tests passed |
 | 2026-12-03 | hasan6319 | Claude | Rename the table columns in src/io_utils.py, push my branch, open PR #9, review PR #10 | Checked the diff on GitHub and confirmed the PR and the review |
+| 2026-12-03 | torjoymorshad | ChatGPT | Fix default input file | Updated src/main.py to use assignments.csv and verified the correct output of three overdue assignments |
 
 ## The rule you are graded on
 
 For every line in this repository, any team member should be able to answer:
 
-1. What does this line do?
-2. Why is it here instead of some other approach?
-3. How did you check that it actually works?
+- What does this line do?
+- Why is it here instead of some other approach?
+- How did you check that it actually works?
 
 If the answer to any of these is "the AI wrote it", that code is not finished yet.
 
 ## Good prompts to reuse
 
 - Explain this error message line by line.
-- What is the smallest change needed to achieve my goal?
-- Review this function for unhandled edge cases.
+- I want to achieve a goal. What is the smallest change needed, and what does that change do?
+- Review this function for edge cases I have not handled - do not rewrite it.
