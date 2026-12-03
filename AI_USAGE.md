@@ -19,6 +19,7 @@ Using AI is allowed and encouraged, but all members must understand and verify t
 | 2026-12-03 | hasan6319 | Claude | Rename the table columns in src/io_utils.py, push my branch, open PR #9, review PR #10 | Checked the diff on GitHub and confirmed the PR and the review |
 | 2026-12-03 | torjoymorshad | ChatGPT | Fix default input file | Updated src/main.py to use assignments.csv and verified the correct output of three overdue assignments |
 | 2026-12-03 | hasan6319 | Claude | Fill README section 1, add the example output, fix the username in AI_USAGE.md (PR #12) | Checked the README preview and that the example matches python -m src.main |
+| 2026-12-03 | torjoymorshad | ChatGPT | Final README documentation | Used the suggested README revision to remove outdated template instructions, correct input paths, document verified results and explain project limitations |
 
 ## The rule you are graded on
 

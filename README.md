@@ -1,69 +1,113 @@
 # Student Assignment Deadline Tracker
 
-A Python-based tool that helps students organize assignments, track deadlines, and identify overdue tasks.
+A Python-based command-line tool that helps students organize assignments, identify overdue tasks, and review assignment statistics.
 
-**Team E** · AminAl69, Islam-sajjadul, hasan6319, torjoymorshad · Track: **A only**
+**Team E | Open Source Software | Fall 2026**
 
----
+**Track: A only**
 
-## 1. What this tool does
+## 1. Project Overview
 
-Every project in this course has the same three parts - **input → one processing step → output**:
+The Student Assignment Deadline Tracker reads assignment records from a CSV file, filters overdue assignments using a configurable threshold, and displays the results in a formatted terminal table.
 
-| Stage | In this template | In your project |
-|---|---|---|
-| Input | `data/sample_input.csv` + `config.yaml` | `data/assignments.csv`: each assignment (`name`) and its days overdue (`score`), plus course, deadline and status |
-| Process | `src/process.py` (two functions) | keeps the assignments with `score >= min_score` (`min_score: 1` in `config.yaml`), so only overdue ones stay |
-| Output | table in the terminal, optional Excel file | a table of the overdue assignments with a summary line, and `results.xlsx` with `--excel` |
+The tool also provides summary statistics and supports Excel export.
 
-## 2. Run it
+## 2. Team Members
 
-**Windows (lab PC): use a cmd terminal.** PowerShell can block `activate` with a
-red error. In VS Code: **Terminal › New Terminal**. In the terminal panel, click
-the arrow next to **+** and choose **Command Prompt**. The prompt must not start
-with `PS`. Does it start with `PS`? Type `cmd` and press Enter.
+| GitHub Username | Responsibility |
+|---|---|
+| torjoymorshad | Project Manager, Input and Integration |
+| Islam-sajjadul | Processing and Testing |
+| hasan6319 | Output and Peer Review |
+| AminAl69 | Documentation |
 
-Type these in cmd:
+## 3. Features
+
+- Read assignment records from a CSV file.
+- Filter assignments using a configurable overdue score.
+- Display overdue assignments in a formatted terminal table.
+- Calculate the total, average and highest overdue score.
+- Export filtered results to an Excel file.
+- Support automated testing with pytest.
+
+## 4. Input, Process and Output
+
+| Stage | Description |
+|---|---|
+| Input | Reads data/assignments.csv and config.yaml |
+| Process | Filters records with scores greater than or equal to min_score and calculates summary statistics |
+| Output | Displays a terminal table and optionally exports results to Excel |
+
+## 5. Installation
+
+### Windows (Command Prompt)
 
 ```bat
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
-python -m src.main
 ```
 
-After `.venv\Scripts\activate`, the prompt starts with `(.venv)`. Activate
-`.venv` in every new terminal. A new terminal starts with `.venv` not active.
-
-**macOS / Linux:**
+### macOS / Linux
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+```
+
+## 6. How to Run
+
+Run the program using the default assignment data:
+
+```bash
 python -m src.main
 ```
 
-The same run with every option:
+Run with a specified input and configuration file:
 
 ```bash
-python -m src.main --input data/sample_input.csv --config config.yaml --excel output/results.xlsx
+python -m src.main --input data/assignments.csv --config config.yaml
 ```
 
-Right after you clone this repository, the run stops with a message. The message says that the blanks
-are not filled in yet. This is expected. See section 3.
+Export the results to Excel:
 
-To use a secret (an API key, for example), copy `env.example` to a file named
-`.env`, put the real value there, and read it with `python-dotenv`. `.env` is
-git-ignored; never commit it. See the `python-dotenv` recipe card.
-
-Example: `python -m src.main` with data/assignments.csv prints
-
+```bash
+python -m src.main --excel output/results.xlsx
 ```
+
+## 7. Configuration
+
+The config.yaml file controls the table title and minimum overdue score.
+
+```yaml
+title: "Overdue Assignments"
+min_score: 1
+```
+
+Assignments with a score of at least 1 are included in the output.
+
+## 8. Sample Input
+
+The assignment CSV contains the following columns:
+
+| Column | Description |
+|---|---|
+| name | Assignment name |
+| score | Manually calculated overdue days |
+| course_name | Course name |
+| deadline | Assignment deadline |
+| status | Completion status |
+
+## 9. Example Output
+
+The following output was verified by running the program on the main branch:
+
+```text
         Overdue Assignments
-┌───────────────────┬──────────────┐
-│ Assignment        │ Days overdue │
-├───────────────────┼──────────────┤
+┏━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┓
+┃ Assignment        ┃ Days overdue ┃
+┡━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━┩
 │ Chapter 10 Report │           13 │
 │ Report            │           11 │
 │ Lab               │            3 │
@@ -71,78 +115,110 @@ Example: `python -m src.main` with data/assignments.csv prints
 3 record(s) kept - average 9.0, highest Chapter 10 Report
 ```
 
-## 3. Your two blanks
+## 10. Processing Functions
 
-Open [`src/process.py`](src/process.py). Two functions raise `NotImplementedError`:
+The processing module is implemented in src/process.py.
 
-1. `filter_records(records, min_score)` - keep the records worth reporting
-2. `summarize(records)` - count, highest, average
+- filter_records(): Selects records that meet the minimum score.
+- summarize(): Calculates the record count, highest record and average score.
+- format_label(): Formats record names for display.
 
-The tests in [`tests/test_process.py`](tests/test_process.py) are the
-specification. Run them:
+## 11. Testing
 
-```bat
-python -m pytest
+Run the automated tests:
+
+```bash
+python -m pytest -v
 ```
 
-The first run shows `2 failed, 1 passed`. Your goal: `3 passed`.
+Verified results:
 
-Nothing else in the template has to change for track A. When both functions are
-done, `python -m src.main` prints a table and the summary line.
+```text
+test_format_label PASSED
+test_filter_records_keeps_only_high_scores PASSED
+test_summarize_describes_the_records PASSED
 
-## 4. Difficulty tracks
-
-- **Track A (required for every team)** - a small tool built with whitelist
-  libraries. Fill the two blanks. Use your own input file and config. Rename
-  things to match your topic. This is a complete project.
-- **Track B (challenge, optional)** - Track A plus one extension of your own
-  tool. For example: a second output format, one more whitelist library that the
-  template does not use (`requests` for an API step), input validation with
-  clear error messages, or a second processing rule with its own tests.
-
-## 5. Repository map
-
-```
-config.yaml            settings your tool reads at start-up
-data/                  sample input (replace with your own)
-src/main.py            the one command that runs the tool
-src/io_utils.py        input/output helpers - already written for you
-src/process.py         >>> your two blanks <<<
-tests/test_process.py  the bundled pytest example
-docs/project-plan.md   required: topic, scope, roles, schedule
-docs/manual-test-table.md  required: what you ran and what happened
-THIRD_PARTY.md         required: the open source you used, and its licenses
-AI_USAGE.md            required if you used AI (you almost certainly did)
-CONTRIBUTING.md        how this team works: branches, commits, reviews
+3 passed
 ```
 
-## 6. Team rules (from the syllabus)
+Excel export was also verified using openpyxl. The exported workbook contained all three expected overdue assignments.
 
-- **No direct pushes to `main`.** `main` is protected. GitHub rejects a direct
-  push to `main`. Work on a branch `feature/<name>-<task>`. Open a pull request.
-  One teammate approves it. This teammate is not the author of the pull request.
-  (GitHub does not let you approve your own pull request.) Then the author
-  clicks **Merge pull request**. See `CONTRIBUTING.md`.
-- **You must be able to explain every line you submit**, including lines an AI
-  wrote. Log AI use in `AI_USAGE.md`.
-- **No secrets, personal data, or internal school material** in this repository.
+Additional manual test results are recorded in [docs/manual-test-table.md](docs/manual-test-table.md).
 
-## 7. Stuck?
+## 12. Known Limitations
 
-Ask for help in this order: ① ask AI → ② read the recipe card for the library
-and the course FAQ → ③ ask your team → ④ ask the instructor. A recipe card shows
-the install command, a short example and the one common error for each library.
+- Overdue scores are manually calculated and stored in the CSV file.
+- The program does not automatically calculate overdue days from the current date.
+- Completion status must be reflected correctly in the assigned score.
+- The tool uses a command-line interface rather than a graphical interface.
 
-## 8. Submission checklist
+## 13. Repository Structure
 
-- [ ] Working source code, run with a single command
-- [ ] `README.md` updated - what it does, how to run it, with an example
-- [ ] `LICENSE` - team name and year filled in
-- [ ] `requirements.txt` - pinned versions
-- [ ] `THIRD_PARTY.md` - every library you used, with its license
-- [ ] `AI_USAGE.md` - if you used AI
-- [ ] `docs/project-plan.md`
-- [ ] `docs/manual-test-table.md` - execution results
-- [ ] 3+ issues, 3+ team pull requests, 1+ pull request per person
-- [ ] 1+ round of peer review among teammates
-- [ ] `python -m pytest` passes
+```text
+data/
+    assignments.csv
+src/
+    main.py
+    io_utils.py
+    process.py
+tests/
+    test_process.py
+docs/
+    project-plan.md
+    manual-test-table.md
+config.yaml
+requirements.txt
+README.md
+LICENSE
+THIRD_PARTY.md
+AI_USAGE.md
+CONTRIBUTING.md
+.gitignore
+```
+
+## 14. Open Source Libraries
+
+The project uses open-source Python libraries. Dependency versions are recorded in requirements.txt, and license information is available in [THIRD_PARTY.md](THIRD_PARTY.md).
+
+## 15. Contribution Guidelines
+
+All team members work through feature branches and pull requests.
+
+- Do not push directly to main.
+- Obtain at least one teammate approval before merging.
+- Test changes before submitting a pull request.
+- Document AI assistance in AI_USAGE.md.
+- Do not commit passwords, API keys or personal information.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for additional information.
+
+## 16. License
+
+This project is licensed under the MIT License.
+
+See [LICENSE](LICENSE) for details.
+
+## 17. AI Usage
+
+AI assistance used during development and documentation is recorded in [AI_USAGE.md](AI_USAGE.md).
+
+All team members are responsible for understanding and verifying their contributions.
+
+## 18. Submission Checklist
+
+- [x] Working source code
+- [x] README with execution instructions and example output
+- [x] LICENSE
+- [x] Pinned requirements.txt
+- [x] THIRD_PARTY.md
+- [x] AI_USAGE.md
+- [x] Project plan
+- [ ] Completed manual test table
+- [x] At least three issues and three pull requests
+- [x] Individual feature pull requests
+- [x] Peer review
+- [x] Automated tests passed
+
+---
+
+Developed by Team E for the Open Source Software course at Tongmyong University, Fall 2026.
