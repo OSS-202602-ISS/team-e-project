@@ -1,12 +1,8 @@
-# \<PROJECT NAME - fill this in\>
+# Student Assignment Deadline Tracker
 
-> One sentence: what does your tool do, and for whom?
-> Example: "Reads a server check list and reports which items need attention."
+A Python-based tool that helps students organize assignments, track deadlines, and identify overdue tasks.
 
-**Team \<letter\>** · \<GitHub usernames\> · Track: **A only** / **A + B** (keep one)
-
-This repository was made for your team from the course template. Everything
-marked `TODO` or `<...>` is yours to replace.
+**Team E** · AminAl69, Islam-sajjadul, hasan6319, torjoymorshad · Track: **A only**
 
 ---
 
@@ -16,9 +12,9 @@ Every project in this course has the same three parts - **input → one processi
 
 | Stage | In this template | In your project |
 |---|---|---|
-| Input | `data/sample_input.csv` + `config.yaml` | \<what your tool reads\> |
-| Process | `src/process.py` (two functions) | \<the one thing your tool decides or calculates\> |
-| Output | table in the terminal, optional Excel file | \<what your user gets back\> |
+| Input | `data/sample_input.csv` + `config.yaml` | `data/assignments.csv`: each assignment (`name`) and its days overdue (`score`), plus course, deadline and status |
+| Process | `src/process.py` (two functions) | keeps the assignments with `score >= min_score` (`min_score: 1` in `config.yaml`), so only overdue ones stay |
+| Output | table in the terminal, optional Excel file | a table of the overdue assignments with a summary line, and `results.xlsx` with `--excel` |
 
 ## 2. Run it
 
@@ -60,6 +56,20 @@ are not filled in yet. This is expected. See section 3.
 To use a secret (an API key, for example), copy `env.example` to a file named
 `.env`, put the real value there, and read it with `python-dotenv`. `.env` is
 git-ignored; never commit it. See the `python-dotenv` recipe card.
+
+Example: `python -m src.main` with data/assignments.csv prints
+
+```
+        Overdue Assignments
+┌───────────────────┬──────────────┐
+│ Assignment        │ Days overdue │
+├───────────────────┼──────────────┤
+│ Chapter 10 Report │           13 │
+│ Report            │           11 │
+│ Lab               │            3 │
+└───────────────────┴──────────────┘
+3 record(s) kept - average 9.0, highest Chapter 10 Report
+```
 
 ## 3. Your two blanks
 

@@ -6,6 +6,7 @@ Using AI is allowed and encouraged, but all members must understand and verify t
 
 | Date | Who | Tool | What you asked for | What you did with the answer |
 |---|---|---|---|---|
+| 2026-11-26 | AminAl69 | ChatGPT | Help me write the README project title and description | Reviewed and edited the suggested wording for our project |
 | 2026-11-26 | torjoymorshad | ChatGPT | Project plan formatting | Used the suggested project plan format |
 | 2026-11-26 | torjoymorshad | ChatGPT | Git commands | Created branches, committed and pushed changes |
 | 2026-11-26 | torjoymorshad | ChatGPT | PR and issue descriptions | Used the suggested descriptions |
@@ -17,6 +18,7 @@ Using AI is allowed and encouraged, but all members must understand and verify t
 | 2026-12-03 | Islam-sajjadul | ChatGPT | Implement filter_records() and summarize() | Reviewed the suggested implementation and verified all three pytest tests passed |
 | 2026-12-03 | hasan6319 | Claude | Rename the table columns in src/io_utils.py, push my branch, open PR #9, review PR #10 | Checked the diff on GitHub and confirmed the PR and the review |
 | 2026-12-03 | torjoymorshad | ChatGPT | Fix default input file | Updated src/main.py to use assignments.csv and verified the correct output of three overdue assignments |
+| 2026-12-03 | hasan6319 | Claude | Fill README section 1, add the example output, fix the username in AI_USAGE.md (PR #12) | Checked the README preview and that the example matches python -m src.main |
 
 ## The rule you are graded on
 
