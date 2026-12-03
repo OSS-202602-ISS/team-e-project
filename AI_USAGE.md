@@ -13,6 +13,7 @@ Using AI is allowed and encouraged, but all members must understand and verify t
 | 2026-11-26 | torjoymorshad | ChatGPT | AI usage documentation | Documented AI assistance |
 | 2026-12-03 | torjoymorshad | ChatGPT | Chapter 12 CSV update | Added name and score columns and verified all five records using Python |
 | 2026-12-03 | torjoymorshad | ChatGPT | Documentation cleanup | Consolidated AI usage entries following peer review |
+| 2026-12-03 | hasan6319 | Claude | Rename the table columns in src/io_utils.py, push my branch, open PR #9, review PR #10 | Checked the diff on GitHub and confirmed the PR and the review |
 
 ## The rule you are graded on
 
