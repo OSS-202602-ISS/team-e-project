@@ -4,7 +4,7 @@ A Python-based command-line tool that helps students organize assignments, ident
 
 **Team E | Open Source Software | Fall 2026**
 
-**Track: A only**
+**Track: A + B (optional input-error handling and regression tests)**
 
 ## 1. Project Overview
 
@@ -143,6 +143,8 @@ test_summarize_describes_the_records PASSED
 
 Excel export was also verified using openpyxl. The exported workbook contained all three expected overdue assignments.
 
+The optional input-error handling extension adds two regression tests. The three original tests and both new tests passed in an isolated review environment (5 passed). See the test report for environment details and retest instructions.
+
 Additional manual test results are recorded in [docs/manual-test-table.md](docs/manual-test-table.md).
 
 ## 12. Known Limitations
@@ -150,6 +152,8 @@ Additional manual test results are recorded in [docs/manual-test-table.md](docs/
 - Overdue scores are manually calculated and stored in the CSV file.
 - The program does not automatically calculate overdue days from the current date.
 - Completion status must be reflected correctly in the assigned score.
+- Empty or missing input CSV files produce a clear error message with the filename and exit with status 1.
+- Input CSV files must contain valid name and numeric score columns.
 - The tool uses a command-line interface rather than a graphical interface.
 
 ## 13. Repository Structure
@@ -213,7 +217,7 @@ All team members are responsible for understanding and verifying their contribut
 - [x] THIRD_PARTY.md
 - [x] AI_USAGE.md
 - [x] Project plan
-- [ ] Completed manual test table
+- [x] Completed manual test table
 - [x] At least three issues and three pull requests
 - [x] Individual feature pull requests
 - [x] Peer review

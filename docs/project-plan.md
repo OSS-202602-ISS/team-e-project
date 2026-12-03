@@ -5,7 +5,7 @@
 - **Name:** Student Assignment Deadline Tracker
 - **Description:** A Python tool that helps students identify overdue assignments and manage their academic deadlines.
 - **Category:** Management
-- **Track:** A only
+- **Track:** A + B (optional input-error handling and regression tests)
 
 ## 2. Scope - Input, Processing, and Output
 

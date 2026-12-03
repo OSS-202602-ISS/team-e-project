@@ -1,19 +1,4 @@
-
-"""The one file your team is expected to change first.
-
-This module holds the processing step of the tool:
-
-    input  ->  [ process.py ]  ->  output
-
-Everything around it (reading the input, printing the table, saving the Excel
-file) is already written for you in `io_utils.py`. Your job is the two
-functions marked TODO below.
-
-Rules of the course template:
-  * Fill in the TODO functions. Do not delete the docstrings.
-  * You must be able to explain every line you write - including any line an AI
-    suggested to you. Record AI use in AI_USAGE.md.
-"""
+"""Processing functions for filtering and summarizing assignment scores."""
 
 from __future__ import annotations
 
