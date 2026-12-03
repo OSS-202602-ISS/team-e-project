@@ -20,6 +20,7 @@ Using AI is allowed and encouraged, but all members must understand and verify t
 | 2026-12-03 | torjoymorshad | ChatGPT | Fix default input file | Updated src/main.py to use assignments.csv and verified the correct output of three overdue assignments |
 | 2026-12-03 | hasan6319 | Claude | Fill README section 1, add the example output, fix the username in AI_USAGE.md (PR #12) | Checked the README preview and that the example matches python -m src.main |
 | 2026-12-03 | torjoymorshad | ChatGPT | Final README documentation | Used the suggested README revision to remove outdated template instructions, correct input paths, document verified results and explain project limitations |
+| 2026-12-03 | hasan6319 | Claude | Run the six manual test cases on main and fix rows 1 and 5 of docs/manual-test-table.md (PR #15) | Compared each row with the real output on main: 3 records kept, average 9.0, Excel file with 3 records |
 
 ## The rule you are graded on
 
