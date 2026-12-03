@@ -21,6 +21,7 @@ Using AI is allowed and encouraged, but all members must understand and verify t
 | 2026-12-03 | hasan6319 | Claude | Fill README section 1, add the example output, fix the username in AI_USAGE.md (PR #12) | Checked the README preview and that the example matches python -m src.main |
 | 2026-12-03 | torjoymorshad | ChatGPT | Final README documentation | Used the suggested README revision to remove outdated template instructions, correct input paths, document verified results and explain project limitations |
 | 2026-12-03 | hasan6319 | Claude | Run the six manual test cases on main and fix rows 1 and 5 of docs/manual-test-table.md (PR #15) | Compared each row with the real output on main: 3 records kept, average 9.0, Excel file with 3 records |
+| 2026-12-03 | torjoymorshad | ChatGPT | Final project quality audit and optional input-error handling | Used AI-assisted error handling, regression tests and documentation revisions; five tests and six manual cases were checked in an isolated review copy. Team-environment retesting and peer review are required before merge. |
 
 ## The rule you are graded on
 

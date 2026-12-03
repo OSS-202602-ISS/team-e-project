@@ -1,12 +1,4 @@
-"""The template's bundled pytest example.
-
-Run every test:      python -m pytest
-Run one file:        python -m pytest tests/test_process.py -v
-
-Right after you clone your team repository, one test passes and two fail.
-This is on purpose: the failing tests are the specification for the two blanks
-in src/process.py. Your first goal: all 3 tests pass.
-"""
+"""Automated tests for the processing functions."""
 
 from src.process import filter_records, format_label, summarize
 
@@ -18,21 +10,38 @@ SAMPLE = [
 
 
 def test_format_label():
-    """This one already passes - it shows what a passing test looks like."""
+    """Check display label formatting."""
     assert format_label("  disk usage ") == "Disk Usage"
 
 
 def test_filter_records_keeps_only_high_scores():
-    """Blank 1: keep the records whose score is >= min_score."""
+    """Keep the records whose score is >= min_score."""
     kept = filter_records(SAMPLE, 70)
     assert [record["name"] for record in kept] == ["disk", "network"]
     assert len(SAMPLE) == 3, "filter_records must not modify the original list"
 
 
 def test_summarize_describes_the_records():
-    """Blank 2: count, highest and average of the records you kept."""
+    """Count, highest and average of the records you kept."""
     summary = summarize(SAMPLE)
     assert summary["count"] == 3
     assert summary["highest"]["name"] == "disk"
     assert summary["average"] == 70.3
     assert summarize([]) == {"count": 0, "highest": None, "average": 0.0}
+
+
+def test_missing_input_reports_filename(tmp_path, capsys):
+    from src.main import main
+
+    missing = tmp_path / "missing.csv"
+    assert main(["--input", str(missing)]) == 1
+    assert f"Error: input CSV not found: {missing}" in capsys.readouterr().err
+
+
+def test_empty_input_reports_filename(tmp_path, capsys):
+    from src.main import main
+
+    empty = tmp_path / "empty.csv"
+    empty.write_text("", encoding="utf-8")
+    assert main(["--input", str(empty)]) == 1
+    assert f"Error: input CSV is empty or has no columns: {empty}" in capsys.readouterr().err

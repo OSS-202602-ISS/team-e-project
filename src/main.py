@@ -6,7 +6,6 @@
 The pipeline is deliberately small - input, one processing step, output:
 
     read_records()  ->  filter_records() + summarize()  ->  render_table() / save_excel()
-                            ^^^^ your two blanks ^^^^
 """
 
 from __future__ import annotations
@@ -15,13 +14,13 @@ import argparse
 import sys
 
 from dotenv import load_dotenv
-from loguru import logger
+from pandas.errors import EmptyDataError
 
 from src import io_utils, process
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Course project tool (template)")
+    parser = argparse.ArgumentParser(description="Student Assignment Deadline Tracker")
     parser.add_argument("--input", default="data/assignments.csv", help="input CSV file")
     parser.add_argument("--config", default="config.yaml", help="YAML config file")
     parser.add_argument("--excel", default="", help="optional .xlsx output path")
@@ -34,20 +33,17 @@ def main(argv: list[str] | None = None) -> int:
 
     args = parse_args(argv)
     config = io_utils.load_config(args.config)
-    records = io_utils.read_records(args.input)
-
     try:
-        kept = process.filter_records(records, config["min_score"])
-        summary = process.summarize(kept)
-    except NotImplementedError as error:
-        logger.error("{}", error)
-        print(
-            "\nThe program runs, but the two blanks are not filled in yet. Open\n"
-            "src/process.py, write the TODO functions, then run `python -m pytest`\n"
-            "and this command again.",
-            file=sys.stderr,
-        )
+        records = io_utils.read_records(args.input)
+    except FileNotFoundError:
+        print(f"Error: input CSV not found: {args.input}", file=sys.stderr)
         return 1
+    except EmptyDataError:
+        print(f"Error: input CSV is empty or has no columns: {args.input}", file=sys.stderr)
+        return 1
+
+    kept = process.filter_records(records, config["min_score"])
+    summary = process.summarize(kept)
 
     io_utils.render_table(kept, title=config.get("title", "Results"))
     print(
@@ -63,4 +59,3 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

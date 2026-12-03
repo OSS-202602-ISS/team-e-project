@@ -16,9 +16,8 @@ what the template itself imports - add, remove and edit as your project changes.
 
 ## What each license asks of you
 
-- **MIT / BSD-3-Clause** (every library above): keep the copyright notice and the
-  license text with any copy you distribute. That is the whole obligation - it is
-  why the course whitelist only contains permissive licenses.
+- **MIT**: retain the copyright and permission notices in copies or substantial portions of the software.
+- **BSD-3-Clause**: retain the copyright notice, license conditions and disclaimer when redistributing, including in accompanying materials for binary distributions. Do not use the copyright holder or contributors' names to endorse or promote derived products without permission.
 - If you add a library under a **copyleft** license (GPL, AGPL), stop and ask the
   instructor first - it changes the license your own project can use.
 
