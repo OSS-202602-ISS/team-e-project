@@ -1,3 +1,10 @@
+## Chapter 12 - Input Data Update
+
+- Member: Golam Morshad Torjoy
+- Tool: ChatGPT
+- Purpose: Update CSV columns to match the project requirements.
+- Changes: Added name and score columns.
+- Verification: Reviewed the CSV changes using git diff.
 # AI Usage Log
 
 Required if your team used AI - and in this course you are expected to.
