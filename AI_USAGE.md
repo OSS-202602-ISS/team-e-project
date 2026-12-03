@@ -16,6 +16,7 @@ Using AI is allowed and encouraged, but all members must understand and verify t
 | 2026-12-03 | torjoymorshad | ChatGPT | Documentation cleanup | Consolidated AI usage entries following peer review |
 | 2026-11-26 | Islam-sajjadul | ChatGPT | Manual test case | Reviewed the suggestion, updated docs/manual-test-table.md, and committed and pushed the changes |
 | 2026-12-03 | Islam-sajjadul | ChatGPT | Implement filter_records() and summarize() | Reviewed the suggested implementation and verified all three pytest tests passed |
+| 2026-12-03 | hasan6319 | Claude | Rename the table columns in src/io_utils.py, push my branch, open PR #9, review PR #10 | Checked the diff on GitHub and confirmed the PR and the review |
 
 ## The rule you are graded on
 
