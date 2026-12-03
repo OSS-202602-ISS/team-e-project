@@ -1,12 +1,9 @@
-
 # Execution Results / Manual Test Table
-
-Required deliverable. It answers one question for the grader: **does it run, and how do you know?** Fill in one row per case you actually ran, including the ones that failed before you fixed them.
 
 ## How to run
 
 ```bash
-python -m src.main --input <your input file> --config config.yaml
+python -m src.main
 python -m pytest
 ```
 
@@ -14,19 +11,20 @@ python -m pytest
 
 | # | Case | Command / input | Expected | What actually happened | Pass? |
 |---|---|---|---|---|---|
-| 1 | Normal input | `python -m src.main` | Table with the records above the threshold | Not yet tested | ☐ |
-| 2 | Empty input file | `--input data/empty.csv` | Clear message, no crash | Not yet tested | ☐ |
-| 3 | Missing input file | `--input data/nope.csv` | Clear message naming the file | Not yet tested | ☐ |
-| 4 | Threshold keeps nothing | `min_score: 999` in config | Empty table, count 0, no crash | Not yet tested | ☐ |
-| 5 | Excel output | `--excel output/results.xlsx` | File exists and opens in Excel | Not yet tested | ☐ |
-| 6 | Score filtering | `data/assignments.csv` with the configured `min_score` | Only assignments with scores greater than or equal to `min_score` are selected | Not yet tested | ☐ |
+| 1 | Normal input | `python -m src.main` | Display overdue assignments | Read 5 records; displayed 5 assignments. Average: 72.8 days. Highest: Disk. | Yes |
+| 2 | Empty input file | `python -m src.main --input data/empty.csv` | Clear message, no crash | Failed with `pandas.errors.EmptyDataError: No columns to parse from file`. | No |
+| 3 | Missing input file | `python -m src.main --input data/nope.csv` | Clear message naming the file | Failed with `FileNotFoundError` for `data/nope.csv`. | No |
+| 4 | Threshold keeps nothing | Set `min_score: 999` in `config.yaml`; run `python -m src.main` | Empty table, count 0, no crash | Displayed an empty table; 0 records kept; average 0.0; highest n/a. | Yes |
+| 5 | Excel output | `python -m src.main --excel output/results.xlsx` | Excel file is saved | Successfully saved `output/results.xlsx` with 5 records. | Yes |
+| 6 | Overdue assignments | `python -m src.main --input data/assignments.csv` | Select overdue assignments | Read 5 records and displayed 3: Chapter 10 Report (13 days), Report (11 days), Lab (3 days). | Yes |
 
 ## Automated tests
 
-```text
-3 passed in 0.03s
-```
+Command: `python -m pytest`
+
+Result: **3 passed in 0.02s**
 
 ## Known limitations
 
-- Manual test cases have not all been executed yet.
+- Empty CSV files cause `pandas.errors.EmptyDataError`.
+- Missing input files cause `FileNotFoundError`.
